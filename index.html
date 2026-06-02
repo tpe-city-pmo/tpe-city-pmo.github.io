@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>漂浮評論幻燈片</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SLIDESHOW STUDIO</p>
+        <h1>漂浮評論幻燈片</h1>
+      </div>
+      <div class="status-pill" id="appStatus">等待加入素材</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel controls">
+        <section>
+          <span class="step">01</span>
+          <h2>加入素材</h2>
+          <p class="hint">照片完整顯示，不裁切。評論卡片會疊在照片上。</p>
+          <label class="file-button">
+            <span>選擇照片資料夾</span>
+            <input id="photoInput" type="file" accept="image/*" webkitdirectory multiple />
+          </label>
+          <div class="file-summary" id="photoSummary">尚未選擇照片</div>
+          <label class="file-button secondary">
+            <span>選擇評論表 CSV</span>
+            <input id="commentInput" type="file" accept=".csv,text/csv" />
+          </label>
+          <div class="file-summary" id="commentSummary">尚未選擇評論表</div>
+          <label class="file-button secondary">
+            <span>選擇背景音樂</span>
+            <input id="musicInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" />
+          </label>
+          <div class="file-summary" id="musicSummary">尚未選擇背景音樂</div>
+          <button class="text-button" id="demoButton" type="button">載入示範素材</button>
+        </section>
+
+        <section>
+          <span class="step">02</span>
+          <h2>畫面設定</h2>
+          <label class="select-label" for="ratioSelect">影片比例</label>
+          <select id="ratioSelect">
+            <option value="16:9">16:9 橫式影片</option>
+            <option value="9:16">9:16 直式短影音</option>
+            <option value="1:1">1:1 方形貼文</option>
+            <option value="4:5">4:5 直式貼文</option>
+          </select>
+          <div class="timing-grid">
+            <div><b>0.5s</b><span>照片出現</span></div>
+            <div><b>1.0s</b><span>照片停留</span></div>
+            <div><b>0.5s</b><span>照片消失</span></div>
+          </div>
+        </section>
+
+        <section class="export-box">
+          <span class="step">03</span>
+          <h2>輸出影片</h2>
+          <p class="hint" id="formatHint">將依瀏覽器能力選擇 MP4 或 WebM。</p>
+          <button class="primary-button" id="exportButton" type="button" disabled>輸出影片</button>
+          <div class="progress-wrap" id="progressWrap" hidden>
+            <div class="progress-line"><span id="progressBar"></span></div>
+            <div class="file-summary" id="progressText">準備輸出...</div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage-area">
+        <div class="stage-header">
+          <div>
+            <p class="eyebrow">LIVE PREVIEW</p>
+            <h2>預覽畫面</h2>
+          </div>
+          <div class="preview-badge" id="durationBadge">00:00</div>
+        </div>
+        <div class="canvas-shell ratio-16-9" id="canvasShell">
+          <canvas id="previewCanvas" width="1280" height="720"></canvas>
+        </div>
+        <div class="player">
+          <button class="round-button" id="playButton" type="button" aria-label="播放">▶</button>
+          <input id="timeline" type="range" min="0" max="1000" value="0" />
+          <span id="timeLabel">00:00 / 00:00</span>
+        </div>
+        <div class="timeline-visual">
+          <div class="timeline-label">照片</div>
+          <div class="timeline-content photo-track" id="photoTrack"></div>
+          <div class="timeline-label">音樂</div>
+          <div class="timeline-content waveform-track">
+            <canvas id="waveformCanvas" width="1200" height="74"></canvas>
+          </div>
+          <span class="timeline-playhead" id="timelinePlayhead"></span>
+        </div>
+        <div class="notice">
+          <b>構圖規則</b>
+          <span>卡片只出現在畫面上方三分之一，並自動錯開位置。</span>
+        </div>
+      </section>
+
+      <aside class="panel asset-panel">
+        <section>
+          <span class="step">素材摘要</span>
+          <h2>播放內容</h2>
+          <div class="metrics">
+            <div><b id="photoCount">0</b><span>照片</span></div>
+            <div><b id="commentCount">0</b><span>評論卡片</span></div>
+          </div>
+          <p class="hint" id="scheduleSummary">加入素材後會顯示完整播放安排。</p>
+        </section>
+        <section>
+          <div class="list-heading">
+            <h3>照片順序</h3>
+            <span>按鈕或 Ctrl + ↑↓</span>
+          </div>
+          <div class="asset-list" id="photoList">
+            <p class="empty">選擇照片後會列在這裡。</p>
+          </div>
+        </section>
+        <section>
+          <div class="list-heading">
+            <h3>評論卡片</h3>
+            <span>SVG</span>
+          </div>
+          <div class="asset-list" id="commentList">
+            <p class="empty">選擇 CSV 後會產生卡片。</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
